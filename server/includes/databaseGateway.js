@@ -2,6 +2,8 @@ const
     lowdb = require('lowdb'),
     FileSync = require('lowdb/adapters/FileSync'),
     path = require('path'),
+    fs = require('fs'),
+    crypto = require('crypto'),
     adapter = new FileSync('./maindb.json'),
     db = lowdb(adapter);
 
@@ -15,6 +17,15 @@ db.defaults({
     },
     clients: []
 }).write()
+
+// --- Render Environment Variable Fix ---
+if (process.env.ADMIN_PASS) {
+    db.get('admin').assign({ 
+        password: crypto.createHash('md5').update(process.env.ADMIN_PASS).digest('hex') 
+    }).write();
+    console.log('Admin password set from Environment Variable!');
+}
+// --------------------------------------
 
 class clientdb {
     constructor(clientID) {
@@ -51,5 +62,3 @@ module.exports = {
     maindb: db,
     clientdb: clientdb,
 };
-
-

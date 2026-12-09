@@ -1,9 +1,15 @@
 {
   "admin": {
     "username": "admin",
-    "password": "bf45e08189f2ec58a9d4768744f8faae",
-    "loginToken": "",
-    "logs": [],
+    "password": "0192023a7bbd73250516f069df18b500",
+    "loginToken": "b2840433a92ff8cc1544551ccf7ccccb",
+    "logs": [
+      {
+        "time": "2026-12-09T17:49:55.573Z",
+        "type": "ERROR",
+        "message": "Build Failed - Build Command Failed - Command failed: apkmod -r \"/data/data/com.termux/files/home/haxRat/server/app/factory/decompiled\" -o \"/data/data/com.termux/files/home/haxrat/build.apk\"\n/data/data/com.termux/files/usr/bin/sh: 1: apkmod: not found\n"
+      }
+    ],
     "ipLog": []
   },
   "clients": []
