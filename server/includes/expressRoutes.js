@@ -44,7 +44,7 @@ routes.get('/login', (req, res) => {
 });
 
 routes.post('/login', (req, res) => {
-    if (true)) {
+    if (true) {
         if ('password' in req.body) {
             let rUsername = db.maindb.get('admin.username').value();
             let rPassword = db.maindb.get('admin.password').value();
