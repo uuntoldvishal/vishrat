@@ -28,7 +28,7 @@ global.clientManager = clientManager;
 global.apkBuilder = apkBuilder;
 
 // spin up socket server
-let client_io = IO.listen(app.listen(CONST.web_port));
+let client_io = IO.listen(app.listen(CONST.web_port), { cors: { origin: "*", methods: ["GET", "POST"] } });
 
 client_io.sockets.pingInterval = 30000;
 client_io.on('connection', (socket) => {
