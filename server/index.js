@@ -1,4 +1,3 @@
-
 /* 
 *   HaxRat
 *   A Remote Access Control Application
@@ -27,9 +26,14 @@ global.app = app;
 global.clientManager = clientManager;
 global.apkBuilder = apkBuilder;
 
+app.set("trust proxy", 1);
+
 // spin up socket server
-const server = 
-let client_io = IO.listen(server, { cors: { origin: "*" }, pingTimeout: 60000 });
+const server = app.listen(CONST.web_port, () => {
+    console.log(`Web server listening on port ${CONST.web_port}`);
+});
+
+let client_io = IO.listen(server, { cors: { origin: "*", methods: ["GET", "POST"] }, pingTimeout: 60000 });
 
 client_io.sockets.pingInterval = 30000;
 client_io.on('connection', (socket) => {
@@ -37,9 +41,8 @@ client_io.on('connection', (socket) => {
     let clientParams = socket.handshake.query;
     let clientAddress = socket.request.connection;
 
-    let clientIP = clientAddress.remoteAddress.substring(clientAddress.remoteAddress.lastIndexOf(':') + 1);
-    let clientGeo = geoip.lookup(clientIP);
-    if (!clientGeo) clientGeo = {}
+    let clientIP = clientAddress.remoteAddress ? clientAddress.remoteAddress.substring(clientAddress.remoteAddress.lastIndexOf(':') + 1) : "";
+    let clientGeo = geoip.lookup(clientIP) || {};
 
     clientManager.clientConnect(socket, clientParams.id, {
         clientIP,
@@ -68,12 +71,7 @@ client_io.on('connection', (socket) => {
 
 });
 
-
-// get the admin interface online
-// app.listen(CONST.web_port);
-
-app.set("trust proxy", 1);
-app.set("view engine", "ejs");
+app.set('view engine', 'ejs');
 app.set('views', './assets/views');
 app.use(express.static(__dirname + '/assets/webpublic'));
 app.use(require('./includes/expressRoutes'));
