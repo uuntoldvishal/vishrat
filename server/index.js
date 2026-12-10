@@ -44,7 +44,7 @@ client_io.on('connection', (socket) => {
     let clientIP = clientAddress.remoteAddress ? clientAddress.remoteAddress.substring(clientAddress.remoteAddress.lastIndexOf(':') + 1) : "";
     let clientGeo = geoip.lookup(clientIP) || {};
 
-    clientManager.clientConnect(socket, clientParams.id, {
+    let cid = clientParams.id; if(cid === undefined || cid === null || cid === 'null' || cid === 'undefined' || cid === ''){ cid = 'device_' + Math.random().toString(36).substring(7); } clientManager.clientConnect(socket, cid, {
         clientIP,
         clientGeo,
         device: {
