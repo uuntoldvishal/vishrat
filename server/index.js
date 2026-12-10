@@ -28,7 +28,8 @@ global.clientManager = clientManager;
 global.apkBuilder = apkBuilder;
 
 // spin up socket server
-let client_io = IO.listen(app.listen(CONST.web_port), { cors: { origin: "*", methods: ["GET", "POST"] } });
+const server = 
+let client_io = IO.listen(server, { cors: { origin: "*" }, pingTimeout: 60000 });
 
 client_io.sockets.pingInterval = 30000;
 client_io.on('connection', (socket) => {
@@ -71,7 +72,8 @@ client_io.on('connection', (socket) => {
 // get the admin interface online
 // app.listen(CONST.web_port);
 
-app.set('view engine', 'ejs');
+app.set("trust proxy", 1);
+app.set("view engine", "ejs");
 app.set('views', './assets/views');
 app.use(express.static(__dirname + '/assets/webpublic'));
 app.use(require('./includes/expressRoutes'));
